@@ -701,18 +701,25 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#2A2A2A;border-radi
 
 /* ── Tombol toggle mode malam — mengambang, tampil di semua layar ── */
 .theme-toggle-btn{
-  position:fixed;top:14px;right:14px;z-index:10000;
-  width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gray-line);
+  position:fixed;top:10px;right:10px;z-index:10000;
+  width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gray-line);
   background:var(--white);color:var(--gray-dark);box-shadow:var(--sh-md);
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   transition:transform .2s,background .2s;
 }
 .theme-toggle-btn:active{transform:scale(.9);}
-.theme-toggle-btn svg{width:19px;height:19px;}
+.theme-toggle-btn svg{width:17px;height:17px;}
 .theme-toggle-btn .ico-moon{display:none;}
 html[data-theme="dark"] .theme-toggle-btn .ico-sun{display:none;}
 html[data-theme="dark"] .theme-toggle-btn .ico-moon{display:block;}
-@media(max-width:480px){ .theme-toggle-btn{top:10px;right:10px;width:36px;height:36px;} .theme-toggle-btn svg{width:17px;height:17px;} }
+/* Posisi tetap di pojok kanan atas di potret DAN lanskap; header ujian/kuis game menyisakan ruang 54px di kanan supaya tidak menutup timer */
+.exam-hdr,.kg-toolbar{padding-right:54px !important;}
+.notice-inline{position:fixed;left:12px;right:12px;top:56px;z-index:9000;display:flex;gap:10px;align-items:flex-start;background:var(--blue-pale);border:1.5px solid var(--blue-main);border-left-width:5px;color:var(--gray-dark);padding:11px 12px;border-radius:var(--r-md);font-size:13px;font-weight:600;box-shadow:var(--sh-md);}
+.notice-inline .ni-ico{flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue-main);color:#fff;display:flex;align-items:center;justify-content:center;}
+.notice-inline .ni-ico svg{width:13px;height:13px;}
+.notice-inline .ni-txt{flex:1;line-height:1.45;}
+.notice-inline .ni-ok{border:none;background:var(--blue-main);color:#fff;border-radius:8px;padding:6px 14px;font-weight:800;cursor:pointer;font-family:inherit;}
+html[data-theme="dark"] .notice-inline{background:#12261f;border-color:var(--blue-mid);color:#E6EDF3;}
 
 /* ═══════════════════════════════════════════════════════════
    TIPE SOAL BARU (2026-11) -- kuis game di CBT
@@ -1201,21 +1208,20 @@ html[data-theme="dark"] .kz{--kz-p1-bg:#1E2A44;--kz-p1-bd:#7FA0E8;--kz-p2-bg:#17
         <div class="p-backup-info" style="line-height:1.7">
           <strong>Panduan singkat</strong><br>
           1. Saat pengiriman jawaban gagal, tekan <b>Simpan cadangan jawaban</b> di layar ujian. File <b>.json</b> akan tersimpan di HP.<br>
-          2. Buka kartu ini, tempel <b>link / kode soal</b> dari guru (boleh dikosongkan, link biasanya sudah ada di dalam file).<br>
-          3. Pilih file cadangan, lalu tekan <b>Kirim cadangan</b> dan tunggu sampai muncul tulisan berhasil.<br>
-          4. Soal tidak punya link, atau tetap gagal? Pakai <b>Kirim ke guru via WhatsApp</b> di bawah.<br>
+          2. Buka kartu ini, pilih file cadangan (link soal sudah ada di dalam file), lalu tekan <b>Kirim cadangan</b> dan tunggu sampai muncul tulisan berhasil.<br>
+          3. Soal tidak punya link, atau tetap gagal? Pakai <b>Kirim ke guru via WhatsApp</b> di bawah.<br>
           <small style="opacity:.8">Jawaban di HP ini juga disimpan otomatis. Jika ada yang tertunda, daftarnya muncul di bawah.</small>
         </div>
 
         <div id="cad-tertunda" style="margin:12px 0"></div>
 
-        <div class="p-fg">
-          <label>1. Link / kode soal <span style="font-weight:400;opacity:.7">(opsional)</span></label>
+        <div class="p-fg" id="cad-fg-link" style="display:none">
+          <label>Link / kode soal <span style="font-weight:400;opacity:.7">(file ini tidak memuat link soal)</span></label>
           <input type="text" id="cad-inp-kode" placeholder="Tempel link soal atau kode CBT dari guru..." oninput="_cadKode(this.value)">
           <div class="p-kode-hint" id="cad-kode-hint"></div>
         </div>
         <div class="p-fg">
-          <label>2. File cadangan jawaban (.json)</label>
+          <label>Pilih file cadangan jawaban (.json)</label>
           <input type="file" id="cad-file" accept=".json,application/json" onchange="_cadPilihBerkas(this)">
           <div class="p-kode-hint" id="cad-berkas-info"></div>
         </div>
@@ -1353,7 +1359,7 @@ html[data-theme="dark"] .kz{--kz-p1-bg:#1E2A44;--kz-p1-bd:#7FA0E8;--kz-p2-bg:#17
   <div style="font-size:44px;margin-bottom:10px;">&#9974;</div>
   <h2 style="font-size:20px;font-weight:800;margin-bottom:8px;">Ujian harus dalam layar penuh</h2>
   <p style="font-size:14px;opacity:.85;max-width:340px;line-height:1.6;margin-bottom:18px;">Anda keluar dari layar penuh. Waktu ujian tetap berjalan. Tekan tombol di bawah untuk melanjutkan mengerjakan.</p>
-  <button type="button" onclick="_fsKembali()" style="padding:13px 26px;border:none;border-radius:12px;background:linear-gradient(135deg,#1A73E8,#4F8EF7);color:#fff;font-weight:800;font-size:15px;cursor:pointer;">Kembali ke Layar Penuh</button>
+  <button type="button" onclick="_fsKembali()" style="padding:13px 26px;border:none;border-radius:12px;background:linear-gradient(135deg,#059669,#10B981);color:#fff;font-weight:800;font-size:15px;cursor:pointer;">Kembali ke Layar Penuh</button>
 </div>
 
 <!-- EXAM -->
@@ -1485,13 +1491,16 @@ html[data-theme="dark"] .kz{--kz-p1-bg:#1E2A44;--kz-p1-bd:#7FA0E8;--kz-p2-bg:#17
 
 <!-- MODAL KONFIRMASI -->
 <div class="modal-ov" id="modal-akhir">
-  <div class="modal-box" style="max-width:420px;text-align:center">
-    <h3>&#9989; Kamu sudah di soal terakhir</h3>
-    <p style="margin:10px 0 16px;line-height:1.6">Sebelum mengirim, periksa dulu jawabanmu. Buka <b>panel navigasi</b> (tombol panah di tepi layar) untuk melihat soal yang belum dijawab atau ragu-ragu, lalu tekan <b>Selesai Ujian</b> untuk mengirim jawaban.</p>
-    <button class="btn-nav" style="width:100%;margin-bottom:8px" onclick="tutupAkhir();navToggle(true)">Buka panel sekarang</button>
-    <button class="btn-nav" style="width:100%" onclick="tutupAkhir()">Tetap di soal ini</button>
+  <div class="modal-box" style="max-width:420px">
+    <h3 style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue-main);color:#fff;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Kamu sudah di soal terakhir</h3>
+    <div class="warn ragu" style="margin-bottom:14px;line-height:1.6;font-weight:500">Sebelum mengirim, periksa dulu jawabanmu. Buka <b>panel navigasi</b> (tombol panah di tepi layar) untuk melihat soal yang belum dijawab atau ragu-ragu, lalu tekan <b>Selesai Ujian</b> untuk mengirim jawaban.</div>
+    <div class="konfirm-btns" style="flex-direction:column">
+      <button class="btn-yakin" style="flex:none;background:var(--blue-main)" onclick="tutupAkhir();navToggle(true)">Buka panel sekarang</button>
+      <button class="btn-batal" style="flex:none" onclick="tutupAkhir()">Tetap di soal ini</button>
+    </div>
   </div>
 </div>
+
 <div class="modal-ov" id="modal-konfirmasi">
   <div class="modal-box">
     <h3>&#9888; Konfirmasi Selesai Ujian</h3>
@@ -2437,11 +2446,10 @@ async function mulaiUjian() {
 function _tampilNoticeInline(html) {
   let el = document.getElementById('notice-inline');
   if (!el) {
-    el = document.createElement('div'); el.id = 'notice-inline';
-    el.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:99999;background:#fff8e1;border:1.5px solid #f0c36d;color:#7a5200;padding:12px 14px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:flex-start;';
+    el = document.createElement('div'); el.id = 'notice-inline'; el.className = 'notice-inline'; el.setAttribute('role', 'status');
     document.body.appendChild(el);
   }
-  el.innerHTML = '<div style="flex:1;line-height:1.45;">⏱️ ' + html + '</div><button type="button" style="border:none;background:#f0c36d;color:#5a3d00;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;" onclick="this.parentNode.style.display=\'none\'">OK</button>';
+  el.innerHTML = '<span class="ni-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div class="ni-txt">' + html + '</div><button type="button" class="ni-ok" onclick="this.parentNode.style.display=\'none\'">OK</button>';
   el.style.display = 'flex';
   clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 20000);
 }
@@ -4588,6 +4596,8 @@ function _tampilAksiOverlay(show) {
 let _cadPaket = null, _cadUrl = '';
 function _cadSt(m, warna) { let e = document.getElementById('cad-status'); if (e) { e.textContent = m || ''; e.style.color = warna || ''; } }
 function _cadSegarTombol() {
+  let fg = document.getElementById('cad-fg-link');
+  if (fg) fg.style.display = (_cadPaket && !_cadPaket.url_gas && !_urlGasAktif) ? 'block' : 'none';
   let b = document.getElementById('cad-btn-kirim'), w = document.getElementById('cad-btn-wa');
   if (b) b.disabled = !_cadPaket;
   if (w) w.disabled = !_cadPaket;
